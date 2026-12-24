@@ -1076,6 +1076,8 @@ namespace LobbyAppearanceImprovements
             SIL_ZoomEnable.Value = value;
             if (value)
             {
+                // This also runs every time the lobby is entered, so make sure to only be subscribed once
+                UserProfile.onSurvivorPreferenceChangedGlobal -= MoveCameraOnSurvivorPreferenceChange;
                 UserProfile.onSurvivorPreferenceChangedGlobal += MoveCameraOnSurvivorPreferenceChange;
                 //_logger.LogMessage("Hook'd");
             }
